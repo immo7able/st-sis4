@@ -1,0 +1,40 @@
+﻿
+--- run ---
+date:        2026-12-05 09:36:42 +05:00
+cpu:         AMD Ryzen 7 7800X3D 8-Core Processor
+ram:         32 GB
+os:          Microsoft Windows 11 Pro
+java:        java version "21.0.3" 2024-04-16 LTS
+python:      Python 3.15.2
+locust:      locust 2.48.0 from C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust (Python 3.15.2)
+target:      shop-service (Spring Boot 3.4.1, defaults from application.properties) on 127.0.0.1:8000, same machine as Locust
+levels:      50, 100, 130, 150, 175, 200, 250, 300, 400, 500 users
+spawn rate:  25 users/s
+run time:    90s per level, stats reset after ramp-up; 30 s unrecorded warm-up at 50 users
+note:        the run above completed 50-200 users; it stopped at 250 because Locust exits with code 1 when any request fails, which the script treated as a crash. 250 data deleted, rerun below.
+
+--- run ---
+date:        2026-12-05 09:49:28 +05:00
+cpu:         AMD Ryzen 7 7800X3D 8-Core Processor
+ram:         32 GB
+os:          Майкрософт Windows 11 Pro
+java:        java version "21.0.3" 2024-04-16 LTS
+python:      Python 3.15.2
+locust:      locust 2.48.0 from C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust (Python 3.15.2)
+target:      shop-service (Spring Boot 3.4.1, defaults from application.properties) on 127.0.0.1:8000, same machine as Locust
+levels:      250, 300, 400, 500 users
+spawn rate:  25 users/s
+run time:    90s per level, stats reset after ramp-up; 30 s unrecorded warm-up at 50 users
+
+--- run ---
+date:        2026-12-06 17:37:55 +05:00
+cpu:         AMD Ryzen 7 7800X3D 8-Core Processor
+ram:         32 GB
+os:          Майкрософт Windows 11 Pro
+java:        java version "21.0.3" 2024-04-16 LTS
+python:      Python 3.15.2
+locust:      locust 2.48.0 from C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust (Python 3.15.2)
+target:      shop-service (Spring Boot 3.4.1, defaults from application.properties) on 127.0.0.1:8000, same machine as Locust
+levels:      50, 100, 130, 150, 175, 200, 250, 300, 400, 500 users
+spawn rate:  25 users/s
+run time:    90s per level, stats reset after ramp-up; 30 s unrecorded warm-up at 50 users

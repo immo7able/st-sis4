@@ -1,0 +1,6 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /products/[id],HTTPError('503 Server Error:  for url: GET /products/[id]'),1,2026-12-06T12:49:12Z,2026-12-06T12:49:12Z
+POST,POST /cart,HTTPError('503 Server Error:  for url: POST /cart'),1,2026-12-06T12:49:19Z,2026-12-06T12:49:19Z
+GET,GET /search,HTTPError('503 Server Error:  for url: GET /search'),3,2026-12-06T12:49:15Z,2026-12-06T12:49:59Z
+POST,POST /orders,HTTPError('503 Server Error:  for url: POST /orders'),1,2026-12-06T12:50:11Z,2026-12-06T12:50:11Z
+GET,GET /products,HTTPError('503 Server Error:  for url: GET /products'),16,2026-12-06T12:49:08Z,2026-12-06T12:50:05Z

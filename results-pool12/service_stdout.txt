@@ -1,0 +1,4 @@
+2026-12-06T18:07:31.604+05:00  INFO 14012 --- [shop-service] [           main] kz.kbtu.sis4.shop.ShopApplication        : Starting ShopApplication v1.0.0 using Java 21.0.3 with PID 14012 (A:\software testing\perf-sis4\shop-service\target\shop-service.jar started by immo7able in A:\software testing\perf-sis4)
+2026-12-06T18:07:31.611+05:00  INFO 14012 --- [shop-service] [           main] kz.kbtu.sis4.shop.ShopApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T18:07:34.220+05:00  INFO 14012 --- [shop-service] [           main] kz.kbtu.sis4.shop.ShopApplication        : Started ShopApplication in 2.957 seconds (process running for 3.284)
+2026-12-06T18:07:34.352+05:00  INFO 14012 --- [shop-service] [           main] kz.kbtu.sis4.shop.DataLoader             : loaded 5000 products

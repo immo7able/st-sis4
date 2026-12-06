@@ -1,0 +1,523 @@
+﻿
+--- run ---
+date:        2026-12-05 09:36:42 +05:00
+cpu:         AMD Ryzen 7 7800X3D 8-Core Processor
+ram:         32 GB
+os:          Microsoft Windows 11 Pro
+java:        java version "21.0.3" 2024-04-16 LTS
+python:      Python 3.15.2
+locust:      locust 2.48.0 from C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust (Python 3.15.2)
+target:      shop-service (Spring Boot 3.4.1, defaults from application.properties) on 127.0.0.1:8000, same machine as Locust
+levels:      50, 100, 130, 150, 175, 200, 250, 300, 400, 500 users
+spawn rate:  25 users/s
+run time:    90s per level, stats reset after ramp-up; 30 s unrecorded warm-up at 50 users
+
+=== single-user baseline ===
+# Single-user baseline (tools/baseline.py)
+
+60 sequential requests per row, after 600 warm-up requests. Times in ms, measured by the client.
+
+| Request | p50 | p95 | mean |
+|---|---|---|---|
+| GET /products | 45.7 | 47.1 | 39.9 |
+| GET /products?category | 32.1 | 47.0 | 38.4 |
+| GET /products/[id] (hit) | 0.8 | 1.1 | 0.8 |
+| GET /products/[id] (miss) | 30.9 | 32.1 | 28.8 |
+| GET /search | 125.1 | 138.2 | 127.0 |
+| POST /cart | 46.4 | 47.9 | 44.6 |
+| POST /orders (after cart) | 62.0 | 77.4 | 60.8 |
+
+=== warm-up: 50 users, 30 s, not recorded ===
+powershell : [2026-12-05 09:37:28,670] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+At line:1 char:338
++ ... perf-sis4"; powershell -NoProfile -ExecutionPolicy Bypass -File run_t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([2026-12-05 09:...g Locust 2.48.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[2026-12-05 09:37:28,671] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 30 seconds
+[2026-12-05 09:37:28,671] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 50 users at a rate of 25.00 per second
+[2026-12-05 09:37:29,674] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 50} (50 total users)
+[2026-12-05 09:37:58,236] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-05 09:37:58,308] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                    610     0(0.00%) |     38    
+  31     104     33 |   20.58        0.00
+GET      GET /products/[id]                                                               433     0(0.00%) |      5    
+   0      32      1 |   14.61        0.00
+GET      GET /search                                                                      135     0(0.00%) |    126    
+ 122     198    130 |    4.56        0.00
+POST     POST /cart                                                                       236     0(0.00%) |     40    
+  31     117     33 |    7.96        0.00
+POST     POST /orders                                                                      92     0(0.00%) |     61    
+  46     109     62 |    3.10        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                      1506     0(0.00%) |     38    
+   0     198     32 |   50.82        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          33     46     46     47
+     47     48     75     86    100    100    100    610
+GET      GET /products/[id]                                                                      1      1      2      8
+     30     31     32     32     32     32     32    433
+GET      GET /search                                                                           130    130    130    130
+    130    130    160    170    198    198    198    135
+POST     POST /cart                                                                             33     46     47     47
+     47     48     89    100    117    117    117    236
+POST     POST /orders                                                                           62     62     63     63
+     76     78     93    109    109    109    109     92
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             32     46     47     47
+     78    130    130    130    170    198    198   1506
+
+
+=== 50 users ===
+[2026-12-05 09:38:04,254] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-05 09:38:04,255] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-05 09:38:04,256] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 50 users at a rate of 25.00 per second
+[2026-12-05 09:38:05,270] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 50} (50 total users)
+[2026-12-05 09:38:05,270] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-05 09:39:33,795] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-05 09:39:33,891] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   1897     0(0.00%) |     36    
+  30     163     32 |   21.44        0.00
+GET      GET /products/[id]                                                              1266     0(0.00%) |      5    
+   0     125      1 |   14.31        0.00
+GET      GET /search                                                                      443     0(0.00%) |    126    
+ 122     226    130 |    5.01        0.00
+POST     POST /cart                                                                       631     0(0.00%) |     37    
+  30     132     32 |    7.13        0.00
+POST     POST /orders                                                                     206     0(0.00%) |     60    
+  46     169     62 |    2.33        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                      4443     0(0.00%) |     38    
+   0     226     32 |   50.21        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          32     33     46     46
+     47     47     48     48    130    160    160   1897
+GET      GET /products/[id]                                                                      1      1      1      3
+     31     31     32     32     47    125    125   1266
+GET      GET /search                                                                           130    130    130    130
+    130    130    130    140    226    226    226    443
+POST     POST /cart                                                                             32     46     46     46
+     47     47     48     73    130    130    130    631
+POST     POST /orders                                                                           62     62     62     63
+     77     78     79    120    169    169    169    206
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             32     33     46     47
+    120    130    130    130    160    226    226   4443
+
+
+=== 100 users ===
+[2026-12-05 09:39:39,835] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-05 09:39:39,836] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-05 09:39:39,837] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 100 users at a rate of 25.00 per second
+[2026-12-05 09:39:42,865] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 100} (100 total users)
+[2026-12-05 09:39:42,865] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-05 09:41:09,391] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-05 09:41:09,503] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   3757     0(0.00%) |     38    
+  30     165     33 |   43.38        0.00
+GET      GET /products/[id]                                                              2444     0(0.00%) |      5    
+   0     109      1 |   28.22        0.00
+GET      GET /search                                                                      838     0(0.00%) |    128    
+ 121     229    130 |    9.68        0.00
+POST     POST /cart                                                                      1267     0(0.00%) |     38    
+  30     109     33 |   14.63        0.00
+POST     POST /orders                                                                     454     0(0.00%) |     60    
+  45     170     62 |    5.24        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                      8760     0(0.00%) |     39    
+   0     229     32 |  101.16        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          33     45     46     47
+     48     60     64     79    130    165    165   3757
+GET      GET /products/[id]                                                                      1      1      2      2
+     17     31     32     46    109    109    109   2444
+GET      GET /search                                                                           130    130    130    130
+    140    140    160    170    229    229    229    838
+POST     POST /cart                                                                             33     46     46     47
+     48     61     64     77    109    109    109   1267
+POST     POST /orders                                                                           62     62     63     64
+     77     80     94    110    170    170    170    454
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             32     46     47     47
+     94    130    130    140    170    229    229   8760
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1176, in st
+ats_writer
+    self._write_data_rows(now)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1190, in _w
+rite_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+2026-12-05T04:41:09Z <Greenlet at 0x234652977e0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCS
+VFileWriter object at 0x000002346563E3C0>>> failed with ValueError
+
+[2026-12-05 09:41:09,514] DESKTOP-2KOAVUG/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0x2346529
+77e0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x000002346563E3C0>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1176, in st
+ats_writer
+    self._write_data_rows(now)
+    ^^^^^^^
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1190, in _w
+rite_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+
+=== 130 users ===
+[2026-12-05 09:41:15,490] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-05 09:41:15,491] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-05 09:41:15,492] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 130 users at a rate of 25.00 per second
+[2026-12-05 09:41:20,522] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 130} (130 total users)
+[2026-12-05 09:41:20,522] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-05 09:42:45,039] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-05 09:42:45,154] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   4670     0(0.00%) |     46    
+  30     153     46 |   55.21        0.00
+GET      GET /products/[id]                                                              3125     0(0.00%) |      7    
+   0     109      1 |   36.94        0.00
+GET      GET /search                                                                     1061     0(0.00%) |    134    
+ 121     232    130 |   12.54        0.00
+POST     POST /cart                                                                      1580     0(0.00%) |     47    
+  30     140     47 |   18.68        0.00
+POST     POST /orders                                                                     528     0(0.00%) |     70    
+  46     154     63 |    6.24        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     10964     0(0.00%) |     45    
+   0     232     46 |  129.61        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          46     47     48     49
+     64     79    110    120    140    150    150   4670
+GET      GET /products/[id]                                                                      1      2      2      3
+     32     34     62     77    109    109    109   3125
+GET      GET /search                                                                           130    140    140    140
+    160    170    190    200    230    230    230   1061
+POST     POST /cart                                                                             47     47     48     61
+     64     79    110    120    140    140    140   1580
+POST     POST /orders                                                                           63     76     78     79
+     93    110    120    140    150    150    150    528
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             46     47     61     63
+    120    130    140    160    200    230    230  10964
+
+
+=== 150 users ===
+[2026-12-05 09:42:51,034] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-05 09:42:51,035] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-05 09:42:51,035] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 150 users at a rate of 25.00 per second
+[2026-12-05 09:42:56,093] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 150} (150 total users)
+[2026-12-05 09:42:56,093] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-05 09:44:20,618] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-05 09:44:20,727] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   5389     0(0.00%) |     57    
+  30     227     48 |   63.70        0.00
+GET      GET /products/[id]                                                              3586     0(0.00%) |      8    
+   0     184      1 |   42.39        0.00
+GET      GET /search                                                                     1140     0(0.00%) |    145    
+ 122     291    140 |   13.48        0.00
+POST     POST /cart                                                                      1817     0(0.00%) |     57    
+  30     214     48 |   21.48        0.00
+POST     POST /orders                                                                     564     0(0.00%) |     80    
+  46     229     77 |    6.67        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     12496     0(0.00%) |     52    
+   0     291     47 |  147.72        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          48     62     64     77
+     94    110    130    140    200    227    227   5389
+GET      GET /products/[id]                                                                      1      2      2      2
+     32     47     64     89    140    180    180   3586
+GET      GET /search                                                                           140    140    160    160
+    190    200    220    250    280    290    290   1140
+POST     POST /cart                                                                             48     62     64     77
+     94    110    130    140    200    210    210   1817
+POST     POST /orders                                                                           77     79     93     94
+    110    140    160    170    229    229    229    564
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             47     62     72     79
+    120    140    170    190    240    280    290  12496
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1176, in st
+ats_writer
+    self._write_data_rows(now)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1190, in _w
+rite_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+2026-12-05T04:44:20Z <Greenlet at 0x16dc7b577e0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCS
+VFileWriter object at 0x0000016DC7EFE3C0>>> failed with ValueError
+
+[2026-12-05 09:44:20,729] DESKTOP-2KOAVUG/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0x16dc7b5
+77e0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x0000016DC7EFE3C0>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1176, in st
+ats_writer
+    self._write_data_rows(now)
+    ^^^^^^^
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1190, in _w
+rite_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+
+=== 175 users ===
+[2026-12-05 09:44:26,597] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-05 09:44:26,599] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-05 09:44:26,600] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 175 users at a rate of 25.00 per second
+[2026-12-05 09:44:32,650] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 175} (175 total users)
+[2026-12-05 09:44:32,650] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-05 09:45:56,178] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-05 09:45:56,287] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   5990     0(0.00%) |    108    
+  31     359     95 |   71.65        0.00
+GET      GET /products/[id]                                                              4013     0(0.00%) |     18    
+   0     422      1 |   48.01        0.00
+GET      GET /search                                                                     1347     0(0.00%) |    199    
+ 122     470    190 |   16.11        0.00
+POST     POST /cart                                                                      1930     0(0.00%) |    106    
+  31     375     95 |   23.09        0.00
+POST     POST /orders                                                                     636     0(0.00%) |    130    
+  46     359    120 |    7.61        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     13916     0(0.00%) |     92    
+   0     470     80 |  166.47        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          95    130    140    160
+    190    220    250    280    350    359    359   5990
+GET      GET /products/[id]                                                                      1      2      2      3
+     79    130    170    200    300    420    420   4013
+GET      GET /search                                                                           190    220    230    250
+    280    300    340    370    440    470    470   1347
+POST     POST /cart                                                                             95    120    140    150
+    190    220    250    280    370    375    375   1930
+POST     POST /orders                                                                          120    150    170    180
+    210    230    270    280    359    359    359    636
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             80    120    140    160
+    200    230    270    290    370    440    470  13916
+
+
+=== 200 users ===
+[2026-12-05 09:46:02,194] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-05 09:46:02,197] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-05 09:46:02,197] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 200 users at a rate of 25.00 per second
+[2026-12-05 09:46:09,267] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 200} (200 total users)
+[2026-12-05 09:46:09,267] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-05 09:47:31,776] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-05 09:47:31,884] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   6081     0(0.00%) |    260    
+  31    1014    250 |   73.64        0.00
+GET      GET /products/[id]                                                              4009     0(0.00%) |     48    
+   0     578      2 |   48.55        0.00
+GET      GET /search                                                                     1345     0(0.00%) |    353    
+ 123     792    350 |   16.29        0.00
+POST     POST /cart                                                                      2055     0(0.00%) |    259    
+  31     825    250 |   24.89        0.00
+POST     POST /orders                                                                     698     0(0.00%) |    282    
+  60     758    280 |    8.45        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     14188     0(0.00%) |    210    
+   0    1014    230 |  171.82        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                         250    300    330    340
+    390    420    470    510    580   1000   1000   6081
+GET      GET /products/[id]                                                                      2      2      2      3
+    240    310    370    400    500    578    578   4009
+GET      GET /search                                                                           350    390    420    430
+    480    520    570    610    660    790    790   1345
+POST     POST /cart                                                                            250    300    320    340
+    390    420    480    510    580    825    825   2055
+POST     POST /orders                                                                          280    310    340    360
+    400    450    510    580    758    758    758    698
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                            230    280    310    340
+    390    430    480    530    640    830   1000  14188
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1176, in st
+ats_writer
+    self._write_data_rows(now)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1190, in _w
+rite_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+2026-12-05T04:47:31Z <Greenlet at 0x202ed4677e0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCS
+VFileWriter object at 0x00000202ED80E3C0>>> failed with ValueError
+
+[2026-12-05 09:47:31,887] DESKTOP-2KOAVUG/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0x202ed46
+77e0: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x00000202ED80E3C0>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1176, in st
+ats_writer
+    self._write_data_rows(now)
+    ^^^^^^^
+  File "C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust\stats.py", line 1190, in _w
+rite_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+
+=== 250 users ===
+[2026-12-05 09:47:37,777] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-05 09:47:37,778] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-05 09:47:37,779] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 250 users at a rate of 25.00 per second
+[2026-12-05 09:47:46,860] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 250} (250 total users)
+[2026-12-05 09:47:46,860] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-05 09:49:07,350] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-05 09:49:07,471] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   5949    15(0.25%) |    615    
+  31    1037    620 |   73.84        0.19
+GET      GET /products/[id]                                                              3983     0(0.00%) |    110    
+   0     870      2 |   49.44        0.00
+GET      GET /search                                                                     1304     3(0.23%) |    709    
+ 125    1011    710 |   16.19        0.04
+POST     POST /cart                                                                      2045     3(0.15%) |    614    
+  31    1014    620 |   25.38        0.04
+POST     POST /orders                                                                     724     1(0.14%) |    638    
+  48    1008    640 |    8.99        0.01
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     14005    22(0.16%) |    482    
+   0    1037    590 |  173.84        0.27
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                         620    650    680    700
+    740    790    840    860   1000   1000   1000   5949
+GET      GET /products/[id]                                                                      2      2      2      3
+    590    670    720    770    850    870    870   3983
+GET      GET /search                                                                           710    750    770    790
+    830    870    930    950   1000   1000   1000   1304
+POST     POST /cart                                                                            620    650    680    700
+    740    790    840    860   1000   1000   1000   2045
+POST     POST /orders                                                                          640    670    700    720
+    760    820    870    890   1000   1000   1000    724
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                            590    640    670    690
+    740    790    840    870   1000   1000   1000  14005
+
+Error report
+# occurrences      Error                                                                                               
+------------------|----------------------------------------------------------------------------------------------------
+-----------------------------------------
+15                 GET GET /products: HTTPError('503 Server Error:  for url: GET /products')                           
+3                  GET GET /search: HTTPError('503 Server Error:  for url: GET /search')                               
+1                  POST POST /orders: HTTPError('503 Server Error:  for url: POST /orders')                            
+3                  POST POST /cart: HTTPError('503 Server Error:  for url: POST /cart')                                
+------------------|----------------------------------------------------------------------------------------------------
+-----------------------------------------
+
+locust failed at 250 users
+At A:\software testing\perf-sis4\run_tests.ps1:47 char:32
++ ...    if ($LASTEXITCODE -ne 0) { throw "locust failed at $users users" }
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (locust failed at 250 users:String) [], RuntimeException
+    + FullyQualifiedErrorId : locust failed at 250 users
+ 

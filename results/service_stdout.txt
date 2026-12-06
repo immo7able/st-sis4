@@ -1,0 +1,4 @@
+2026-12-06T17:37:58.732+05:00  INFO 27436 --- [shop-service] [           main] kz.kbtu.sis4.shop.ShopApplication        : Starting ShopApplication v1.0.0 using Java 21.0.3 with PID 27436 (A:\software testing\perf-sis4\shop-service\target\shop-service.jar started by immo7able in A:\software testing\perf-sis4)
+2026-12-06T17:37:58.740+05:00  INFO 27436 --- [shop-service] [           main] kz.kbtu.sis4.shop.ShopApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T17:38:01.428+05:00  INFO 27436 --- [shop-service] [           main] kz.kbtu.sis4.shop.ShopApplication        : Started ShopApplication in 3.034 seconds (process running for 3.48)
+2026-12-06T17:38:01.568+05:00  INFO 27436 --- [shop-service] [           main] kz.kbtu.sis4.shop.DataLoader             : loaded 5000 products

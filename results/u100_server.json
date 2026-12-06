@@ -1,0 +1,1 @@
+﻿{"seconds":90.606,"dbPool":{"size":6,"timeoutMs":1000,"acquired":6880,"meanAcquireMs":3.274661322674419,"timeouts":0,"maxActive":6,"maxPending":15},"cache":{"hits":2073,"misses":434,"hitRatio":0.8268847227762266},"tomcat":{"maxBusyThreads":21},"orders":460,"inventoryLockWaitMs":391.2232}

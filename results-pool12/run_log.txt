@@ -1,0 +1,564 @@
+﻿
+--- run ---
+date:        2026-12-06 18:07:30 +05:00
+cpu:         AMD Ryzen 7 7800X3D 8-Core Processor
+ram:         32 GB
+os:          Microsoft Windows 11 Pro
+java:        java version "21.0.3" 2024-04-16 LTS
+python:      Python 3.15.2
+locust:      locust 2.48.0 from C:\Users\immo7able\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\locust (Python 3.15.2)
+target:      shop-service (Spring Boot 3.4.1, application.properties defaults, hikari.maximum-pool-size=12) on 127.0.0.1:8000, same machine as Locust
+levels:      100, 150, 200, 250, 300, 350, 400, 500 users
+spawn rate:  25 users/s
+run time:    90s per level, stats reset after ramp-up; 30 s unrecorded warm-up at 50 users
+
+=== warm-up: 50 users, 30 s, not recorded ===
+powershell : [2026-12-06 18:07:35,208] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+At line:1 char:401
++ ... | Out-Null; powershell -NoProfile -ExecutionPolicy Bypass -File run_t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([2026-12-06 18:...g Locust 2.48.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[2026-12-06 18:07:35,209] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 30 seconds
+[2026-12-06 18:07:35,209] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 50 users at a rate of 25.00 per second
+[2026-12-06 18:07:36,214] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 50} (50 total users)
+[2026-12-06 18:08:04,910] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-06 18:08:04,975] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                    624     0(0.00%) |     35    
+  30     122     32 |   21.02        0.00
+GET      GET /products/[id]                                                               432     0(0.00%) |     10    
+   0     123      1 |   14.55        0.00
+GET      GET /search                                                                      140     0(0.00%) |    126    
+ 121     180    130 |    4.72        0.00
+POST     POST /cart                                                                       220     0(0.00%) |     35    
+  31     151     32 |    7.41        0.00
+POST     POST /orders                                                                      63     0(0.00%) |     54    
+  46      77     49 |    2.12        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                      1479     0(0.00%) |     37    
+   0     180     32 |   49.82        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          32     32     33     33
+     46     47     89    110    120    120    120    624
+GET      GET /products/[id]                                                                      1     16     17     17
+     18     18    120    120    120    120    120    432
+GET      GET /search                                                                           130    130    130    130
+    130    130    170    170    180    180    180    140
+POST     POST /cart                                                                             32     33     33     33
+     46     47     74     74    150    150    150    220
+POST     POST /orders                                                                           49     61     62     62
+     62     63     63     77     77     77     77     63
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             32     32     33     46
+    120    130    130    130    170    180    180   1479
+
+
+=== 100 users ===
+[2026-12-06 18:08:10,677] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-06 18:08:10,678] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-06 18:08:10,679] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 100 users at a rate of 25.00 per second
+[2026-12-06 18:08:13,700] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 100} (100 total users)
+[2026-12-06 18:08:13,700] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-06 18:09:40,395] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-06 18:09:40,495] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   3777     0(0.00%) |     33    
+  30      93     32 |   43.54        0.00
+GET      GET /products/[id]                                                              2552     0(0.00%) |      4    
+   0      25      1 |   29.42        0.00
+GET      GET /search                                                                      790     0(0.00%) |    124    
+ 121     141    130 |    9.11        0.00
+POST     POST /cart                                                                      1260     0(0.00%) |     33    
+  30      76     32 |   14.52        0.00
+POST     POST /orders                                                                     416     0(0.00%) |     52    
+  45      91     48 |    4.80        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                      8795     0(0.00%) |     34    
+   0     141     32 |  101.38        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          32     32     33     33
+     45     46     47     47     67     93     93   3777
+GET      GET /products/[id]                                                                      1      1      1      6
+     17     17     17     18     24     25     25   2552
+GET      GET /search                                                                           130    130    130    130
+    130    130    130    130    140    140    140    790
+POST     POST /cart                                                                             32     32     33     33
+     46     46     47     47     57     76     76   1260
+POST     POST /orders                                                                           48     60     61     62
+     62     64     77     78     91     91     91    416
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             32     32     33     40
+     62    120    130    130    130    140    140   8795
+
+
+=== 150 users ===
+[2026-12-06 18:09:46,227] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-06 18:09:46,228] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-06 18:09:46,229] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 150 users at a rate of 25.00 per second
+[2026-12-06 18:09:51,266] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 150} (150 total users)
+[2026-12-06 18:09:51,266] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-06 18:11:15,946] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-06 18:11:16,049] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   5464     0(0.00%) |     34    
+  30      93     32 |   64.48        0.00
+GET      GET /products/[id]                                                              3682     0(0.00%) |      3    
+   0      48      1 |   43.45        0.00
+GET      GET /search                                                                     1238     0(0.00%) |    124    
+ 121     172    121 |   14.61        0.00
+POST     POST /cart                                                                      1790     0(0.00%) |     34    
+  30      72     32 |   21.12        0.00
+POST     POST /orders                                                                     591     0(0.00%) |     53    
+  45      94     48 |    6.97        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     12765     0(0.00%) |     35    
+   0     172     32 |  150.63        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          32     33     33     34
+     46     47     47     48     59     93     93   5464
+GET      GET /products/[id]                                                                      1      1      2      2
+     17     17     18     18     24     48     48   3682
+GET      GET /search                                                                           121    130    130    130
+    130    130    130    130    160    170    170   1238
+POST     POST /cart                                                                             32     33     33     34
+     46     47     47     48     72     72     72   1790
+POST     POST /orders                                                                           48     60     61     61
+     63     63     77     78     94     94     94    591
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             32     33     34     46
+     63    120    130    130    130    160    170  12765
+
+
+=== 200 users ===
+[2026-12-06 18:11:21,754] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-06 18:11:21,756] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-06 18:11:21,757] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 200 users at a rate of 25.00 per second
+[2026-12-06 18:11:28,814] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 200} (200 total users)
+[2026-12-06 18:11:28,814] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-06 18:12:51,477] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-06 18:12:51,590] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   7158     0(0.00%) |     35    
+  30     100     33 |   86.52        0.00
+GET      GET /products/[id]                                                              4712     0(0.00%) |      4    
+   0      64      1 |   56.96        0.00
+GET      GET /search                                                                     1625     0(0.00%) |    124    
+ 121     165    121 |   19.64        0.00
+POST     POST /cart                                                                      2413     0(0.00%) |     35    
+  30      79     32 |   29.17        0.00
+POST     POST /orders                                                                     788     0(0.00%) |     55    
+  45      99     59 |    9.52        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     16696     0(0.00%) |     36    
+   0     165     32 |  201.81        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          33     33     34     45
+     47     47     48     49     67    100    100   7158
+GET      GET /products/[id]                                                                      1      2      2      2
+     17     17     18     19     46     64     64   4712
+GET      GET /search                                                                           121    130    130    130
+    130    130    140    140    160    165    165   1625
+POST     POST /cart                                                                             32     33     34     45
+     47     47     48     49     74     79     79   2413
+POST     POST /orders                                                                           59     61     62     62
+     63     76     78     79     99     99     99    788
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             32     33     46     47
+     75    120    130    130    140    160    165  16696
+
+
+=== 250 users ===
+[2026-12-06 18:12:57,332] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-06 18:12:57,332] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-06 18:12:57,333] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 250 users at a rate of 25.00 per second
+[2026-12-06 18:13:06,396] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 250} (250 total users)
+[2026-12-06 18:13:06,396] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-06 18:14:27,057] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-06 18:14:27,175] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   8640     0(0.00%) |     37    
+  30     131     33 |  107.02        0.00
+GET      GET /products/[id]                                                              5926     0(0.00%) |      4    
+   0      63      1 |   73.40        0.00
+GET      GET /search                                                                     1892     0(0.00%) |    126    
+ 121     208    121 |   23.44        0.00
+POST     POST /cart                                                                      2884     0(0.00%) |     37    
+  30     121     33 |   35.72        0.00
+POST     POST /orders                                                                     971     0(0.00%) |     57    
+  45      95     61 |   12.03        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     20313     0(0.00%) |     37    
+   0     208     32 |  251.61        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          33     35     46     47
+     48     49     62     64    110    130    130   8640
+GET      GET /products/[id]                                                                      1      2      2      3
+     17     18     28     32     50     63     63   5926
+GET      GET /search                                                                           121    130    130    130
+    140    140    150    160    200    208    208   1892
+POST     POST /cart                                                                             33     35     46     46
+     47     48     62     64    100    120    120   2884
+POST     POST /orders                                                                           61     62     62     63
+     66     77     78     91     95     95     95    971
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             32     34     47     47
+     76    120    130    140    160    190    208  20313
+
+
+=== 300 users ===
+[2026-12-06 18:14:32,877] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-06 18:14:32,878] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-06 18:14:32,878] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 300 users at a rate of 25.00 per second
+[2026-12-06 18:14:43,938] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 300} (300 total users)
+[2026-12-06 18:14:43,938] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-06 18:16:02,592] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-06 18:16:02,724] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                   9972     0(0.00%) |     46    
+  30     150     46 |  126.65        0.00
+GET      GET /products/[id]                                                              6722     0(0.00%) |      6    
+   0     126      2 |   85.37        0.00
+GET      GET /search                                                                     2367     0(0.00%) |    134    
+ 121     225    130 |   30.06        0.00
+POST     POST /cart                                                                      3395     0(0.00%) |     45    
+  30     125     46 |   43.12        0.00
+POST     POST /orders                                                                    1116     0(0.00%) |     66    
+  45     154     62 |   14.17        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     23572     0(0.00%) |     44    
+   0     225     35 |  299.38        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          46     48     49     51
+     64     78     94    110    140    150    150   9972
+GET      GET /products/[id]                                                                      2      2      3      3
+     18     33     48     62     94    126    126   6722
+GET      GET /search                                                                           130    140    140    140
+    160    170    180    200    220    225    225   2367
+POST     POST /cart                                                                             46     47     48     50
+     63     78     91     95    120    125    125   3395
+POST     POST /orders                                                                           62     69     77     78
+     92     95    110    120    150    150    150   1116
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             35     48     53     63
+    120    130    140    160    200    220    225  23572
+
+
+=== 350 users ===
+[2026-12-06 18:16:08,448] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-06 18:16:08,450] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-06 18:16:08,451] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 350 users at a rate of 25.00 per second
+[2026-12-06 18:16:21,527] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 350} (350 total users)
+[2026-12-06 18:16:21,527] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-06 18:17:38,157] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-06 18:17:38,279] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                  11192     0(0.00%) |     81    
+  31     341     76 |  145.91        0.00
+GET      GET /products/[id]                                                              7486     0(0.00%) |     14    
+   0     246      2 |   97.60        0.00
+GET      GET /search                                                                     2358     0(0.00%) |    172    
+ 122     400    160 |   30.74        0.00
+POST     POST /cart                                                                      3791     0(0.00%) |     81    
+  31     279     76 |   49.42        0.00
+POST     POST /orders                                                                    1239     0(0.00%) |    106    
+  46     275     94 |   16.15        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     26066     0(0.00%) |     71    
+   0     400     63 |  339.83        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                          76     93     97    110
+    130    150    180    200    250    260    340  11192
+GET      GET /products/[id]                                                                      2      3      3      4
+     49     79    110    140    200    246    246   7486
+GET      GET /search                                                                           160    180    190    200
+    220    250    270    290    340    400    400   2358
+POST     POST /cart                                                                             76     91     96    110
+    140    150    190    200    250    279    279   3791
+POST     POST /orders                                                                           94    110    120    140
+    160    170    200    220    275    275    275   1239
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             63     88    110    120
+    150    170    210    230    290    340    400  26066
+
+
+=== 400 users ===
+[2026-12-06 18:17:43,999] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-06 18:17:44,000] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-06 18:17:44,000] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 400 users at a rate of 25.00 per second
+[2026-12-06 18:17:59,092] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 400} (400 total users)
+[2026-12-06 18:17:59,092] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-06 18:19:13,713] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-06 18:19:13,841] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                  11088     0(0.00%) |    244    
+  31     669    250 |  148.41        0.00
+GET      GET /products/[id]                                                              7361     0(0.00%) |     44    
+   0     619      2 |   98.53        0.00
+GET      GET /search                                                                     2409     0(0.00%) |    335    
+ 124     653    340 |   32.24        0.00
+POST     POST /cart                                                                      3760     0(0.00%) |    243    
+  32     665    250 |   50.33        0.00
+POST     POST /orders                                                                    1275     0(0.00%) |    271    
+  91     469    280 |   17.07        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     25893     0(0.00%) |    197    
+   0     669    230 |  346.58        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                         250    270    290    300
+    330    350    380    390    510    640    669  11088
+GET      GET /products/[id]                                                                      2      3      3      4
+    230    280    310    340    390    619    619   7361
+GET      GET /search                                                                           340    360    380    390
+    420    440    470    480    610    650    650   2409
+POST     POST /cart                                                                            250    270    280    300
+    330    350    370    390    450    665    665   3760
+POST     POST /orders                                                                          280    300    310    330
+    360    370    400    420    460    469    469   1275
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                            230    270    280    300
+    340    370    400    420    500    650    669  25893
+
+
+=== 500 users ===
+[2026-12-06 18:19:19,565] DESKTOP-2KOAVUG/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-06 18:19:19,565] DESKTOP-2KOAVUG/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-06 18:19:19,566] DESKTOP-2KOAVUG/INFO/locust.runners: Ramping to 500 users at a rate of 25.00 per second
+[2026-12-06 18:19:38,710] DESKTOP-2KOAVUG/INFO/locust.runners: All users spawned: {"ShopUser": 500} (500 total users)
+[2026-12-06 18:19:38,710] DESKTOP-2KOAVUG/INFO/locust.runners: Resetting stats
+
+[2026-12-06 18:20:49,275] DESKTOP-2KOAVUG/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-06 18:20:49,417] DESKTOP-2KOAVUG/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /products                                                                  10494    39(0.37%) |    622    
+  31    1028    620 |  148.52        0.55
+GET      GET /products/[id]                                                              6908     7(0.10%) |    112    
+   0    1018      2 |   97.77        0.10
+GET      GET /search                                                                     2347     9(0.38%) |    713    
+ 125    1016    710 |   33.22        0.13
+POST     POST /cart                                                                      3525    14(0.40%) |    622    
+  31    1025    620 |   49.89        0.20
+POST     POST /orders                                                                    1174     1(0.09%) |    650    
+  77    1008    650 |   16.62        0.01
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     24448    70(0.29%) |    488    
+   0    1028    600 |  346.00        0.99
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%
+    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /products                                                                         620    650    670    680
+    720    750    780    810   1000   1000   1000  10494
+GET      GET /products/[id]                                                                      2      3      3      5
+    590    650    700    730   1000   1000   1000   6908
+GET      GET /search                                                                           710    740    760    770
+    810    840    860    880   1000   1000   1000   2347
+POST     POST /cart                                                                            620    650    670    680
+    720    750    780    810   1000   1000   1000   3525
+POST     POST /orders                                                                          650    680    700    710
+    740    770    800    810    850   1000   1000   1174
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                            600    640    670    680
+    730    760    800    830   1000   1000   1000  24448
+
+Error report
+# occurrences      Error                                                                                               
+------------------|----------------------------------------------------------------------------------------------------
+-----------------------------------------
+9                  GET GET /search: HTTPError('503 Server Error:  for url: GET /search')                               
+39                 GET GET /products: HTTPError('503 Server Error:  for url: GET /products')                           
+7                  GET GET /products/[id]: HTTPError('503 Server Error:  for url: GET /products/[id]')                 
+14                 POST POST /cart: HTTPError('503 Server Error:  for url: POST /cart')                                
+1                  POST POST /orders: HTTPError('503 Server Error:  for url: POST /orders')                            
+------------------|----------------------------------------------------------------------------------------------------
+-----------------------------------------
+
+# Results (generated by summarize.py)
+
+Times in ms. Each row is one 90 s run; Locust stats reset after ramp-up.
+
+## All requests
+
+| Users | Offered (req/s) | Throughput (req/s) | Failures/s | Successful (req/s) | p50 | p95 | p99 | Error rate | mean | Requests |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 100 | 101 | 101.4 | 0.0 | 101.4 | 32 | 120 | 130 | 0.00% | 34 | 8795 |
+| 150 | 151 | 150.6 | 0.0 | 150.6 | 32 | 120 | 130 | 0.00% | 35 | 12765 |
+| 200 | 202 | 201.8 | 0.0 | 201.8 | 32 | 120 | 130 | 0.00% | 36 | 16696 |
+| 250 | 252 | 251.6 | 0.0 | 251.6 | 32 | 120 | 140 | 0.00% | 37 | 20313 |
+| 300 | 303 | 299.4 | 0.0 | 299.4 | 35 | 130 | 160 | 0.00% | 45 | 23572 |
+| 350 | 353 | 339.8 | 0.0 | 339.8 | 63 | 170 | 230 | 0.00% | 72 | 26066 |
+| 400 | 403 | 346.6 | 0.0 | 346.6 | 230 | 370 | 420 | 0.00% | 197 | 25893 |
+| 500 | 504 | 346.0 | 1.0 | 345.0 | 600 | 760 | 830 | 0.29% | 489 | 24448 |
+
+## GET /products
+
+| Users | Throughput (req/s) | p50 | p95 | p99 | Error rate | mean | Requests |
+|---|---|---|---|---|---|---|---|
+| 100 | 43.5 | 32 | 46 | 47 | 0.00% | 34 | 3777 |
+| 150 | 64.5 | 32 | 47 | 48 | 0.00% | 34 | 5464 |
+| 200 | 86.5 | 33 | 47 | 49 | 0.00% | 36 | 7158 |
+| 250 | 107.0 | 33 | 49 | 64 | 0.00% | 38 | 8640 |
+| 300 | 126.7 | 46 | 78 | 110 | 0.00% | 46 | 9972 |
+| 350 | 145.9 | 76 | 150 | 200 | 0.00% | 82 | 11192 |
+| 400 | 148.4 | 250 | 350 | 390 | 0.00% | 245 | 11088 |
+| 500 | 148.5 | 620 | 750 | 810 | 0.37% | 622 | 10494 |
+
+## GET /products/[id]
+
+| Users | Throughput (req/s) | p50 | p95 | p99 | Error rate | mean | Requests |
+|---|---|---|---|---|---|---|---|
+| 100 | 29.4 | 1 | 17 | 18 | 0.00% | 4 | 2552 |
+| 150 | 43.4 | 1 | 17 | 18 | 0.00% | 4 | 3682 |
+| 200 | 57.0 | 1 | 17 | 19 | 0.00% | 4 | 4712 |
+| 250 | 73.4 | 1 | 18 | 32 | 0.00% | 5 | 5926 |
+| 300 | 85.4 | 2 | 33 | 62 | 0.00% | 7 | 6722 |
+| 350 | 97.6 | 2 | 79 | 140 | 0.00% | 14 | 7486 |
+| 400 | 98.5 | 2 | 280 | 340 | 0.00% | 45 | 7361 |
+| 500 | 97.8 | 2 | 650 | 730 | 0.10% | 113 | 6908 |
+
+## GET /search
+
+| Users | Throughput (req/s) | p50 | p95 | p99 | Error rate | mean | Requests |
+|---|---|---|---|---|---|---|---|
+| 100 | 9.1 | 130 | 130 | 130 | 0.00% | 125 | 790 |
+| 150 | 14.6 | 121 | 130 | 130 | 0.00% | 125 | 1238 |
+| 200 | 19.6 | 121 | 130 | 140 | 0.00% | 125 | 1625 |
+| 250 | 23.4 | 121 | 140 | 160 | 0.00% | 127 | 1892 |
+| 300 | 30.1 | 130 | 170 | 200 | 0.00% | 135 | 2367 |
+| 350 | 30.7 | 160 | 250 | 290 | 0.00% | 172 | 2358 |
+| 400 | 32.2 | 340 | 440 | 480 | 0.00% | 335 | 2409 |
+| 500 | 33.2 | 710 | 840 | 880 | 0.38% | 713 | 2347 |
+
+## POST /cart
+
+| Users | Throughput (req/s) | p50 | p95 | p99 | Error rate | mean | Requests |
+|---|---|---|---|---|---|---|---|
+| 100 | 14.5 | 32 | 46 | 47 | 0.00% | 34 | 1260 |
+| 150 | 21.1 | 32 | 47 | 48 | 0.00% | 35 | 1790 |
+| 200 | 29.2 | 32 | 47 | 49 | 0.00% | 36 | 2413 |
+| 250 | 35.7 | 33 | 48 | 64 | 0.00% | 38 | 2884 |
+| 300 | 43.1 | 46 | 78 | 95 | 0.00% | 45 | 3395 |
+| 350 | 49.4 | 76 | 150 | 200 | 0.00% | 81 | 3791 |
+| 400 | 50.3 | 250 | 350 | 390 | 0.00% | 243 | 3760 |
+| 500 | 49.9 | 620 | 750 | 810 | 0.40% | 623 | 3525 |
+
+## POST /orders
+
+| Users | Throughput (req/s) | p50 | p95 | p99 | Error rate | mean | Requests |
+|---|---|---|---|---|---|---|---|
+| 100 | 4.8 | 48 | 64 | 78 | 0.00% | 53 | 416 |
+| 150 | 7.0 | 48 | 63 | 78 | 0.00% | 53 | 591 |
+| 200 | 9.5 | 59 | 76 | 79 | 0.00% | 56 | 788 |
+| 250 | 12.0 | 61 | 77 | 91 | 0.00% | 58 | 971 |
+| 300 | 14.2 | 62 | 95 | 120 | 0.00% | 67 | 1116 |
+| 350 | 16.2 | 94 | 170 | 220 | 0.00% | 106 | 1239 |
+| 400 | 17.1 | 280 | 370 | 420 | 0.00% | 271 | 1275 |
+| 500 | 16.6 | 650 | 770 | 810 | 0.09% | 650 | 1174 |
+
+## Server side (from /internal/stats, whole level incl. ramp-up)
+
+| Users | Cache hit ratio | Pool acquire attempts (incl. timeouts) | Mean wait for a connection (ms) | Pool timeouts (503) | Connections served/s | Peak waiting for a connection | Peak busy Tomcat threads | Orders |
+|---|---|---|---|---|---|---|---|---|
+| 100 | 80.5% | 6887 | 0.1 | 0 | 76.1 | 8 | 20 | 425 |
+| 150 | 82.4% | 10083 | 0.3 | 0 | 111.4 | 12 | 24 | 623 |
+| 200 | 82.0% | 13428 | 0.7 | 0 | 148.3 | 12 | 24 | 823 |
+| 250 | 82.0% | 16426 | 2.6 | 0 | 181.4 | 22 | 34 | 1036 |
+| 300 | 81.2% | 19490 | 9.9 | 0 | 215.3 | 28 | 40 | 1197 |
+| 350 | 81.7% | 21876 | 42.0 | 0 | 241.6 | 57 | 69 | 1382 |
+| 400 | 81.5% | 22327 | 189.2 | 0 | 246.6 | 100 | 112 | 1413 |
+| 500 | 81.5% | 22320 | 515.4 | 70 | 245.7 | 188 | 200 | 1400 |
